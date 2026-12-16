@@ -105,12 +105,19 @@ node가 필요합니다: `cd remotion && npm install`, `cd generative && npm ins
 기념일은 내장 목록과 계산으로 확인합니다. 음력은 `korean_lunar_calendar`, 대체공휴일·선거일은 `holidays` 패키지,
 24절기는 태양 황경으로 계산합니다. 수능처럼 해마다 날짜가 바뀌는 행사는 `SPECIAL`에 연도별로 추가해 주세요.
 
-## 무료 LLM API (Groq)
+## 무료 LLM API (Groq / Gemini / OpenRouter)
 
-`llm_client.py`로 Groq 무료 LLM API를 쓸 수 있습니다 (무료 플랜 기준 분당 30회, 하루 1,000회 정도).
+`llm_client.py`로 무료 LLM API 3곳을 쓸 수 있습니다. 키가 있는 곳만 쓰고, 하나가 실패하면 다음 곳으로 넘어갑니다.
 
-1. https://console.groq.com/keys 에서 무료 API 키를 발급받습니다.
-2. 환경변수 `GROQ_API_KEY`에 키를 넣습니다. GitHub Actions에서 쓸 때는 Settings → Secrets and variables → Actions → **Secrets**에 `GROQ_API_KEY`로 등록합니다.
-3. 연결 테스트: `python llm_client.py "안녕?"`
+| 제공사 | 환경변수 | 키 발급 | 무료 한도(대략) | 기본 모델 |
+|---|---|---|---|---|
+| Groq | `GROQ_API_KEY` | https://console.groq.com/keys | 분당 30회, 하루 1,000회 | `openai/gpt-oss-120b` |
+| Google Gemini | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | 모델별 (AI Studio에서 확인) | `gemini-3.5-flash-lite` |
+| OpenRouter | `OPENROUTER_API_KEY` | https://openrouter.ai/keys | 분당 20회, 하루 50회 | `openrouter/free` |
 
-코드에서는 `from llm_client import ask` 후 `ask("질문")`으로 씁니다. 모델은 `GROQ_MODEL` 환경변수로 바꿀 수 있습니다 (기본 `openai/gpt-oss-120b`).
+1. 쓰고 싶은 곳의 키를 발급받아 환경변수에 넣습니다. GitHub Actions에서는 Settings → Secrets and variables → Actions → **Secrets**에 같은 이름으로 등록합니다.
+2. 연결 테스트: `python llm_client.py --check` (제공사별 상태), `python llm_client.py "안녕?"`
+3. 코드에서는 `from llm_client import ask` 후 `ask("질문")` 또는 `ask("질문", provider="gemini")`.
+
+시도 순서는 `LLM_PROVIDERS`(기본 `groq,gemini,openrouter`), 모델은 `GROQ_MODEL`·`GEMINI_MODEL`·`OPENROUTER_MODEL`로 바꿀 수 있습니다.
+Gemini 무료 사용분은 Google이 학습에 쓸 수 있으니 민감한 내용은 보내지 마세요.
