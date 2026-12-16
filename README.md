@@ -104,3 +104,13 @@ node가 필요합니다: `cd remotion && npm install`, `cd generative && npm ins
 
 기념일은 내장 목록과 계산으로 확인합니다. 음력은 `korean_lunar_calendar`, 대체공휴일·선거일은 `holidays` 패키지,
 24절기는 태양 황경으로 계산합니다. 수능처럼 해마다 날짜가 바뀌는 행사는 `SPECIAL`에 연도별로 추가해 주세요.
+
+## 무료 LLM API (Groq)
+
+`llm_client.py`로 Groq 무료 LLM API를 쓸 수 있습니다 (무료 플랜 기준 분당 30회, 하루 1,000회 정도).
+
+1. https://console.groq.com/keys 에서 무료 API 키를 발급받습니다.
+2. 환경변수 `GROQ_API_KEY`에 키를 넣습니다. GitHub Actions에서 쓸 때는 Settings → Secrets and variables → Actions → **Secrets**에 `GROQ_API_KEY`로 등록합니다.
+3. 연결 테스트: `python llm_client.py "안녕?"`
+
+코드에서는 `from llm_client import ask` 후 `ask("질문")`으로 씁니다. 모델은 `GROQ_MODEL` 환경변수로 바꿀 수 있습니다 (기본 `openai/gpt-oss-120b`).
