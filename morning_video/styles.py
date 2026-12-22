@@ -30,6 +30,9 @@ STYLES: dict[str, Style] = {s.key: s for s in [
           "레트로 여행 포스터 / 네온사인 / 8비트 픽셀 게임"),
     Style("d", "손그림", "scene_busan4", "scene_anniversary4", "scene_character5",
           "수채화 태종대 등대 / 칠판 손글씨 / 다이어리 스크랩북 스티커"),
+    Style("r", "실사", "scene_real_busan", "scene_real_anniversary", "scene_real_character",
+          "진짜 부산 사진·영상(위키미디어 공용, 출처 표시) / 기념일 실사 / 실사 배경 + 캐릭터 합성",
+          auto=False),
 ]}
 
 # 단독 영상 (스타일 세트와 별개, --only 로 생성)

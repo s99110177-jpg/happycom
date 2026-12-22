@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 output/
+
+# AI 생성 클립 캐시 (용량이 커서 커밋하지 않음)
+assets/ai/

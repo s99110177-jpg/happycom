@@ -74,6 +74,21 @@ python -m morning_video --no-audio             # 무음
 python -m morning_video --style b              # 스타일 B (해운대·일력·페이퍼컷)
 ```
 
+### 스타일 R: 실사 (`--style r`)
+
+진짜 사진·영상으로 만드는 세 영상입니다. 날마다 자동으로 돌지 않으며(소재 준비가 필요), 원할 때 `--style r`로 만듭니다.
+
+| 소재 | 준비 | 비고 |
+|---|---|---|
+| 위키미디어 공용의 부산 실제 사진·영상 | `python -m morning_video.real_media` → `assets/real/` | 무료, 영상 하단에 저작자·라이선스 표시, 목록은 `assets/real/CREDITS.md` |
+| AI 실사 영상 클립 | `python -m morning_video.ai_video --date YYYY-MM-DD` → `assets/ai/` | Comfy Router(Kling V3, 유료 키 필요) 또는 Hugging Face LTX-Video(무료 할당량). 있으면 사진보다 먼저 쓰이고 'AI 생성 영상'으로 표시 |
+| 직접 찍은 사진 | `assets/real/`에 넣고 `real_media.py`의 `MEDIA`에 한 줄 추가 | 가장 확실한 실사 |
+
+- 1번: 진짜 부산 일출 사진(광안대교·마린시티·방파제)에 천천히 다가가는 카메라 + 색보정
+- 2번: 기념일에 맞는 실제 사진(예: 성탄절 → 광복로 크리스마스트리문화축제)
+- 3번: 실제 풍경에 해피 갈매기를 합성(그림자·색감 맞춤)
+- CC BY-SA 소재가 들어간 영상은 같은 라이선스로 공유해야 합니다(출처 표시 유지).
+
 ## 무료 인기 영상 스킬로 만드는 영상
 
 | 명령 | 사용 스킬 | 결과 |
